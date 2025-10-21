@@ -1,0 +1,31 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+
+int upperBound(vector<int> &arr, int x) {
+    int low = 0, high = arr.size();
+    while (low < high) {
+        int mid = low + (high - low) / 2;
+        if (arr[mid] <= x)
+            low = mid + 1;
+        else
+            high = mid;
+    }
+    return low;
+}
+
+
+int main() {
+    vector<int> arr = { 2, 3, 4, 10, 40 };
+    int x = 100;
+    int result = upperBound(arr, x);
+    cout<<result;
+    cout<<endl;
+    //--------------------------------------------------------------
+    // THEY BOTH WORK THE SAME
+    int count = upper_bound(arr.begin(), arr.end(), x) - arr.begin();
+    cout<<count;
+    return 0;
+}
